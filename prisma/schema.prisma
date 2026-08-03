@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Property {
+  id          String   @id @default(uuid())
+  purpose     String
+  category    String
+  subType     String
+  city        String
+  location    String
+  areaSize    Float
+  areaUnit    String
+  price       Float
+  bedrooms    Int?
+  bathrooms   Int?
+  title       String
+  description String?
+  images      String   // Stored as JSON string of local image paths
+  createdAt   DateTime @default(now())
+}
